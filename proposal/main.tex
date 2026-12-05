@@ -1,0 +1,23 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[a4paper,margin=18mm]{geometry}
+\usepackage{booktabs,graphicx,hyperref}
+\hypersetup{hidelinks}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.4em}
+\begin{document}
+\begin{center}
+{\Large\bfseries Effects of Sun--Shade Exposure Sequences on Predicted Human Heat Strain}\par
+\vspace{0.4em}
+Jiamin Qin
+\end{center}
+\section*{Research question}
+When duration and radiant exposure distribution are held constant, does rearranging sun and shade alter the trajectory and ranking of modelled physiological strain? The question is not whether a dynamic model can be linked to an urban microclimate, but whether the order of radiant exposure changes a comparison that would look identical on a time-averaged environmental index, and whether this depends on the modelled activity and age settings.
+\section*{Preliminary experiment}
+JOS-3 \cite{takahashi2021} was used through \texttt{pythermalcomfort} \cite{tartarini2020}. First, the public transient example was reproduced against historical laboratory observations \cite{stolwijk1966,hardy1966}. The main experiment crossed six 60-minute radiant histories with two modelled ages (25 and 70 years) and two activity settings (seated PAR 1.2 and light activity, represented as standing, PAR 2.0), for 24 deterministic runs. Histories included two exact reversals of 30 minutes of sun and 30 minutes of shade, 15- and 5-minute alternation, and continuous sun/shade controls. The synthetic sun and shade differed only in mean radiant temperature (60 vs 40\,$^\circ$C). All simulations used standardized preconditioning and a common 20-minute recovery without reinitializing physiological state. UTCI was an independent environmental comparison, not a JOS-3 input.
+\section*{Initial finding}
+The four balanced scenarios shared a mean UTCI of 40.11\,$^\circ$C. Across the four reference profiles, late rather than early sun increased the exposure-period peak head-core node rise by 0.026--0.170\,$^\circ$C, while reducing its positive temperature--time integral by 1.56--4.13\,$^\circ$C\,min. Thus an evaluation based on peak rise and one based on time accumulated above baseline gave opposite rankings for the exact reversal. That is a result from the model under controlled assumptions, not a ranking of actual route safety.
+\section*{Next step and limits}
+In 64 additional simulations, one-factor changes in the initial conditions, radiation levels, exposure durations or numerical time steps preserved the direction of the end-exposure and integral contrasts. Next, map one existing pocket-park case onto simulated or measured location- and time-specific air temperature, radiation, humidity and wind. A separate field comparison would be needed to test observed behaviour or physiological responses, particularly among older people. Neither a single reference body at each age nor a head-core model node is a population measurement.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

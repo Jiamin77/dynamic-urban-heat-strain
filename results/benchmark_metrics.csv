@@ -1,0 +1,5 @@
+condition,reference_case,quantity,n_matched_minutes,rmse_c,mae_c,bias_model_minus_measured_c
+hot,A-FIG.6,pelvis_core_vs_rectal,49,0.22810500,0.17979418,0.15722547
+hot,A-FIG.6,mean_skin,49,0.56848335,0.53884401,0.53884401
+cold,B-FIG.2,pelvis_core_vs_rectal,49,0.19629008,0.18627652,-0.11288553
+cold,B-FIG.2,mean_skin,49,0.90569384,0.72287388,0.67105517

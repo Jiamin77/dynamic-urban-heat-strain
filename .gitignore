@@ -1,3 +1,9 @@
 .venv/
 __pycache__/
 *.py[cod]
+.mplconfig/
+proposal/*.aux
+proposal/*.bbl
+proposal/*.blg
+proposal/*.log
+proposal/*.out

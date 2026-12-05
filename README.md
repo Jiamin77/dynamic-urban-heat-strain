@@ -1,47 +1,60 @@
-# 公园步行与停留的动态热暴露：JOS-3 预实验
+# Dynamic Urban Heat Strain
 
-**研究问题**：人在同样的总时长里经历相同的日晒、遮阴和活动量，如果只改变坐着受晒的时间顺序，模型预测的生理反应会不会不同？
+**A reproducible JOS-3 preliminary study of sun–shade sequence, age and activity.** Can two exposure histories with identical time in sun and shade produce different physiological trajectories? This experiment holds the distribution of radiant exposure constant and changes its timing. It uses synthetic conditions, not measurements or clinical endpoints.
 
-| 分钟 | 活动 | 路径 A：先晒 | 路径 B：后晒 |
-| --- | --- | --- | --- |
-| 0–10 | 静坐 | 日晒 | 树荫 |
-| 10–15 | 慢走 | 混合遮阴 | 混合遮阴 |
-| 15–20 | 慢走 | 树荫 | 树荫 |
-| 20–30 | 静坐 | 树荫 | 日晒 |
+**Main result.** The four balanced histories all averaged **40.11 °C UTCI**. Across the four reference profiles, putting the 30-minute sun block last (instead of first) increased the modelled head-core temperature peak by **0.026–0.170 °C** and its minute-60 increase by **0.133–0.175 °C**, yet **decreased** the positive temperature–time integral by **1.56–4.13 °C·min**. Metric choice changed which sequence ranked higher. After 20 minutes of identical recovery, late sun still had the higher head-core temperature in all four modelled pairs, by **0.016–0.049 °C**. These contrasts do not identify a safer real-world route.
 
-两条路径只互换静坐环节的辐射状态；每分钟天气设定和活动顺序没有打乱，辐射暴露的时长分布相同。**所有数值均为假定情景，不是实测数据。** 三种辐射状态的平均辐射温度分别为 58、44 和 34 °C，气温固定 33 °C，相对湿度 45%，衣着 0.5 clo。JOS-3 的近身/有效风速静坐设 0.6 m/s、慢走设 1.1 m/s；两条路径同分钟一致。慢走用 JOS-3 的站姿参数近似；身体活动系数 PAR（代谢率相对于基础代谢率的比值，**不是 MET**）静坐设 1.2、慢走设 2.0。暴露开始前统一模拟 30 分钟静坐室内条件（气温与平均辐射温度 26 °C，气流 0.2 m/s），同一年龄两条路径使用一致初始状态。
+![Head-core temperature trajectories in all four modelled profiles](figures/core_temperature.png)
 
-每条路径各测试 25 岁和 70 岁男性模型，身高 1.70 m、体重 70 kg、体脂 22%。只有名义年龄输入改变，这不是按年龄分组的实测研究；模型内部按年龄计算的基础代谢率等可能随年龄联动。模型在各段衔接处保留前段的生理状态，不从头计算。
+## 1. Reproduce the public benchmark
 
-## 运行
+The first stage reproduces the [pythermalcomfort v4.8.1 transient example](https://github.com/pythermalcomfort/pythermalcomfort/blob/v4.8.1/examples/manuscript-v4/jos3_transient_validation.py) for historical heat and cold exposures from Stolwijk and Hardy (1966). The example compares the modelled **pelvis core node** with measured rectal temperature, and also compares mean skin temperature. Using 49 aligned timestamps per case, local RMSE was 0.228/0.568 °C for pelvis-proxy core/mean skin in the warm case, and 0.196/0.906 °C in the cool case. These are local reproductions against upstream digitized data, not independent validation of older adults on park routes. The benchmark fetches the checksum-pinned public inputs on first run. See [benchmark notes](data/benchmark/README.md) and [metrics](results/benchmark_metrics.csv).
 
-建议使用 Python 3.12（验证版本）。Windows PowerShell：
+## 2. Define the factorial experiment
 
-```powershell
-py -3.12 -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python experiment.py
-.venv\Scripts\python -m unittest -v
+Each history lasts 60 minutes, followed by 20 minutes of identical seated recovery. Every simulation starts with standardized seated preconditioning. A single JOS-3 instance carries its thermal state through the exposure phases and into recovery.
+
+| History | Schedule | Minutes in sun / shade |
+|---|---|---:|
+| Sun first | 30 min sun → 30 min shade | 30 / 30 |
+| Shade first | Reverse the order above | 30 / 30 |
+| 15-minute alternation | 15 min sun → 15 min shade, repeated twice | 30 / 30 |
+| 5-minute alternation | 5 min sun → 5 min shade, repeated six times | 30 / 30 |
+| All sun | Continuous sun | 60 / 0 |
+| All shade | Continuous shade | 0 / 60 |
+
+In the exposure phase, mean radiant temperature (MRT) is 60 °C in sun and 40 °C in shade. Air temperature is fixed at 35 °C, relative humidity at 50%, near-body air speed at 1.0 m/s and clothing at 0.5 clo. UTCI uses a separately specified assumed 10 m wind speed of 1.0 m/s. The 24 runs cross six histories with ages 25 and 70 and two activity settings: seated at PAR 1.2, and light activity at PAR 2.0 represented by a standing posture. That second contrast bundles posture with PAR. Age is a model input, not a sampled population group; other body dimensions and sex are held fixed. See the [input schedule](data/exposure_scenarios.csv), [profiles](data/human_profiles.csv), and [JOS-3 input/output and computation guide](docs/JOS3.md).
+
+## 3. Run and inspect the results
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run these commands from the repository root (PowerShell, macOS or Linux). The lockfile pins the Python dependencies; the study targets Python 3.12.
+
+```text
+uv sync --locked
+uv run --locked python src/benchmark_jos3.py
+uv run --locked python -m src.run_simulation
+uv run --locked python src/plot_results.py
+uv run --locked python -m unittest discover -s tests -v
 ```
 
-macOS / Linux：
+| Artifact | Use |
+|---|---|
+| [Minute-by-minute results](results/simulation_results.csv) | Minute 0 is the end of preconditioning; minutes 1–60 are exposure and 61–80 are recovery. |
+| [Run summaries](results/summary.csv) | Compare peak and end-of-exposure head-core rise, timing, mean skin temperature, evaporative/respiratory water loss and recovery. |
+| [Paired contrasts](results/paired_comparisons.csv) | The exact reversal estimates the order effect with identical exposure duration. Other contrasts compare alternation patterns or controls. |
+| [Sensitivity runs](results/sensitivity.csv) | Vary one setting at a time for the exact reversal; this is not uncertainty quantification. |
+| [Exposure schedules](figures/exposure_sequences.png), [trajectories](figures/core_temperature.png), [profile contrasts](figures/age_activity_effects.png), [UTCI comparison](figures/utci_comparison.png) | Four figures generated directly from the checked-in results. |
+| [Reading notes](LITERATURE.md) | Eight references and tools, with notes on what transfers to this study. |
+| [Research proposal (PDF)](proposal/main.pdf) · [LaTeX source](proposal/main.tex) | Short supervisor-facing proposal with the pilot findings, interpretation and next validation steps. |
 
-```bash
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python experiment.py
-.venv/bin/python -m unittest -v
-```
+**How to read the outputs.** Head-core temperature is the specified local model node, not a measured rectal temperature or a unique whole-body core estimate. Positive temperature–time integral reports the area above the modelled pre-exposure baseline, in °C·min. Water loss sums modelled evaporation and respiration, not all sweat produced. Report exposure and recovery separately; volume of results does not substitute for measurements.
 
-默认求解步长 10 秒、输出间隔 1 分钟。可用 `--step-s 5 --output-dir results_step5` 检查步长敏感性。每次运行输出：
+## 4. Check sensitivity before extending the claims
 
-- `results/timeseries.csv`：0–30 分钟的环境输入、头部核心节点温度与按体表面积加权的平均皮肤温度。0 分钟为预处理末尾；1–30 分钟为对应时段末值。
-- `results/summary.csv`：环境 UTCI 的时间平均、两类温度的起点/终点及按分钟采样的最大值和发生时刻。
+The exact reversal was rerun for all four profiles under eight single-factor variants (64 additional runs). These vary preconditioning air and radiant temperature (24/28 °C), the sun/shade MRT pairs (55/45 or 65/35 °C), total exposure (30/90 minutes), or integration step (5/60 s, relative to the 10 s baseline). Late sun consistently gave a higher end-exposure head-core rise and lower positive temperature–time integral in this limited sweep. That directional comparison applies only to the exact reversal. It is not a global uncertainty analysis or a guarantee for the other patterns.
 
-UTCI 独立用设定的 10 m 风速 1.5 m/s 计算，只作为两条路径整体环境负荷的对照，不进入 JOS-3；它也不是个体生理测量。头部核心节点温度不是直接测得的直肠温度，也不代表临床诊断。辐射以单一平均辐射温度施加，未模拟身体方向、局部短波不均匀、真实行走空气流动或遮阴频繁切换。模拟只能显示**该模型对上述设定的响应**；没有现场微气候和人体数据，不可推断真实老年人温升、健康风险、最安全路径或改造效果。
+## 5. Move from the pilot to a park
 
-模型资料：[JOS-3 原始模型论文](https://doi.org/10.1016/j.enbuild.2020.110575)；[pythermalcomfort JOS-3/UTCI 官方文档](https://pythermalcomfort.readthedocs.io/en/stable/documentation/models.html)。
+Select one MOCORT site only after confirming the raw inputs are available at suitable positions and times: air temperature, MRT, humidity and near-body wind, plus route and activity timing. A UTCI raster alone cannot reconstruct those inputs. Use position–time matching, keep a provenance record, and validate relevant outputs against independent field data before making physiological or planning claims. The experiment does not show that age alone raises strain in the population, or that a particular shade schedule is safest.
 
-## 示例结果（10 秒求解步长）
-
-两种顺序的 30 分钟平均环境 UTCI 都是 **35.89 °C**。70 岁模型先晒路径的头部核心节点峰值为 **37.702 °C（第 29 分钟）**，后晒路径为 **37.787 °C（第 30 分钟）**；峰值相差约 **0.085 °C**。25 岁模型对应为 **37.330 °C（第 22 分钟）** 和 **37.419 °C（第 30 分钟）**。70 岁模型的平均皮肤温度峰值则很接近（先晒 36.980 °C、后晒 36.958 °C），而峰值出现时间明显不同。这表明同一组环境输入的时间顺序在这个模型中会改变轨迹；结果取决于所选指标和对比时段。70 岁先晒路径第 29 与第 30 分钟的峰端差仅约 0.00002 °C，应把这个精确时刻理解为约在公园活动结束时，不应过度解释。后晒路径在第 30 分钟仍是各自观测窗口内的最高核心温度，观察终点不代表离园后不再上升。
+The [earlier 30-minute proof of concept](https://github.com/Jiamin77/dynamic-urban-heat-strain/tree/b8c8e392e37168afb1e4e6a42f21c4f20d60e424) is retained as a historical Git revision. It used different exposures and should not be pooled with this factorial study.

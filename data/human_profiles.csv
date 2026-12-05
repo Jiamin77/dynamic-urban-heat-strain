@@ -1,0 +1,5 @@
+age_years,par,height_m,mass_kg,body_fat_pct,sex,clothing_clo,posture
+25,1.2,1.7,70,22,male,0.5,sitting
+25,2.0,1.7,70,22,male,0.5,standing_proxy
+70,1.2,1.7,70,22,male,0.5,sitting
+70,2.0,1.7,70,22,male,0.5,standing_proxy

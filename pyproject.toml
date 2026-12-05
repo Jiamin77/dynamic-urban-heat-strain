@@ -1,0 +1,9 @@
+[project]
+name = "dynamic-urban-heat-strain"
+version = "2.0.0"
+description = "Controlled sun–shade sequence experiments using JOS-3"
+requires-python = ">=3.12,<3.13"
+dependencies = ["pythermalcomfort==4.8.1", "matplotlib==3.10.8"]
+
+[tool.uv]
+package = false
