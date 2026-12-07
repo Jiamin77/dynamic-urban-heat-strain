@@ -68,9 +68,3 @@ uv run --locked python -m unittest discover -s tests -v
 | [Sensitivity runs](results/sensitivity.csv) | Vary one setting at a time for the exact reversal; this is not uncertainty quantification. |
 | [Exposure schedules](figures/exposure_sequences.png), [trajectories](figures/core_temperature.png), [profile contrasts](figures/age_activity_effects.png), [UTCI comparison](figures/utci_comparison.png) | Four figures generated directly from the checked-in results. |
 | [Reading notes](LITERATURE.md) | Eight references and tools, with notes on what transfers to this study. |
-
-## 5. Limits and field inputs
-
-Select one MOCORT site only after confirming the raw inputs are available at suitable positions and times: air temperature, MRT, humidity and near-body wind, plus route and activity timing. A UTCI raster alone cannot reconstruct those inputs. Use position–time matching, keep a provenance record, and validate relevant outputs against independent field data before making physiological or planning claims. The experiment does not show that age alone raises strain in the population, or that a particular shade schedule is safest.
-
-The [earlier 30-minute proof of concept](https://github.com/Jiamin77/dynamic-urban-heat-strain/tree/b8c8e392e37168afb1e4e6a42f21c4f20d60e424) is retained as a historical Git revision. It used different exposures and should not be pooled with this factorial study.
