@@ -2,7 +2,12 @@
 
 ![Head-core and pelvis-core responses for the two reversed sequences across four reference profiles](figures/core_node_comparison.png)
 
-**Proposal preview:** [PDF](proposal/FT_JIAMIN_RP.pdf) · [LaTeX source](proposal/FT_JIAMIN_RP.tex). The preview describes the original head-core analysis. The updated dual-node results are reported below.
+## PhD Research Proposal
+
+- [Research Proposal (PDF)](proposal/FT_JIAMIN_RP.pdf)
+- [LaTeX Source](proposal/FT_JIAMIN_RP.tex)
+
+The proposal incorporates the preliminary dual-node analysis of transient physiological responses under different sun–shade exposure sequences.
 
 ## 1. Research objective
 

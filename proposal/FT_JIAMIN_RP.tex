@@ -7,13 +7,13 @@
 \pgfplotsset{compat=1.18}
 \usepackage[hidelinks]{hyperref}
 \title{Tree Shade Timing, Activity Trajectories and Transient Physiological Responses in Sydney Pocket Parks}
-\author{Jiamin Qin\\[0.4em]\normalsize Word count: 1929 (excluding references)}
+\author{Jiamin Qin\\[0.4em]\normalsize Word count: 2003 (excluding references)}
 \date{}
 \begin{document}
 \maketitle
 
 \section*{Abstract}
-The physiological benefit of tree shade may depend on when people encounter it during outdoor activity as well as the total amount provided. This research will examine how sun--shade sequences interact with age-related physiology and activity, and whether accounting for exposure history changes the evaluation of tree-planting layouts. Field measurements and observations in Sydney pocket parks will inform time-resolved microclimate inputs to JOS-3. Controlled simulations and experimental benchmarks will assess the magnitude and stability of predicted physiological differences. Layout comparisons will examine site-wide UTCI, activity-weighted exposure and transient physiological outcomes. A history-informed candidate-screening method will then be evaluated in held-out parks to establish when placement priorities can transfer across sites and reduce computational effort.
+The physiological benefit of tree shade may depend on when people encounter it during outdoor activity as well as the total amount provided. This research will examine how sun--shade sequences interact with age-related physiology and activity, and whether accounting for exposure history changes the evaluation of tree-planting layouts. Field measurements and observations in Sydney pocket parks will inform time-resolved microclimate inputs to JOS-3. Controlled simulations and experimental benchmarks will quantify predicted physiological differences and assess model performance. Layout comparisons will examine site-wide UTCI, activity-weighted exposure and transient physiological outcomes. A history-informed candidate-screening method will then be evaluated in held-out parks to establish when placement priorities can transfer across sites and reduce computational effort.
 
 \section{Applicant background}
 I completed an MSc in Urban Design and International Planning at the University of Manchester in 2023 and currently work at Beijing Enterprises Water Group, where I use sensor-based monitoring, GIS data and field investigations to support infrastructure assessment and operational decisions.
@@ -23,9 +23,9 @@ In a study accepted by \emph{Landscape Architecture Frontiers}, I examined older
 \section{Research background and gap}
 Tree canopies modify radiation, evapotranspiration and airflow; their cooling performance depends on vegetation traits, urban morphology and background climate \cite{li,ouyang}. Shade also influences park attendance and activity location \cite{lin}. Evaluating a layout therefore requires understanding both the environmental changes it produces and when people encounter them. Jay et al. \cite{jay} advocate evaluating heat adaptation through human physiology. Recent heat-risk tools incorporate activity-specific heat production and differences in thermoregulatory capacity, including impaired sweating in burn survivors \cite{sma,burn}. These studies motivate a physiology-based assessment of spatial cooling interventions.
 
-UTCI standardises environmental thermal stress for a reference person \cite{utci}, whereas JOS-3 estimates transient, segment-specific physiological responses to environmental and personal inputs \cite{jos}. Coupled urban microclimate and human thermal models have already been used to estimate temperature and water loss along sunny and shaded routes \cite{kamiya}. Field studies have evaluated JOS-3 during urban walking and investigated responses to alternating sun, shade and subsequent recovery \cite{urbanwalk,he}. Model evaluations in older adults also show that predictive accuracy varies by physiological outcome \cite{forbes}. Together, these findings establish the importance of dynamic exposure and the need to evaluate model performance before using small predicted differences to inform design.
+UTCI standardises environmental thermal stress for a reference person \cite{utci}, whereas JOS-3 estimates transient, segment-specific physiological responses to environmental and personal inputs \cite{jos}. Coupled urban microclimate and human thermal models have already been used to estimate temperature and water loss along sunny and shaded routes \cite{kamiya}. Field studies have evaluated JOS-3 during urban walking and investigated responses to alternating sun, shade and subsequent recovery \cite{urbanwalk,he}. Model evaluations in older adults also show that predictive accuracy varies by physiological outcome \cite{forbes}. These studies provide a basis for evaluating the accuracy of dynamic physiological predictions and the magnitude of differences between designs.
 
-Recent shade-design research has translated environmental measurements and whole-trip thermal sensation into layout guidance \cite{shade,zhao}, while surrogate-assisted optimisation has explored tree configurations using environmental performance \cite{trees}. The proposed study extends these approaches by examining a specific decision problem: whether layouts with comparable environmental exposure produce conflicting rankings when assessed by peak, integrated and recovery-phase physiological responses. It will test how these differences depend on physiological profiles, activity transitions and exposure history, and whether their magnitude and stability justify different placement priorities. The final question concerns how much of this placement logic remains useful across parks with different spatial configurations and use patterns.
+Recent shade-design research has translated environmental measurements and whole-trip thermal sensation into layout guidance \cite{shade,zhao}, while surrogate-assisted optimisation has explored tree configurations using environmental performance \cite{trees}. The proposed study extends these approaches by examining a specific decision problem: whether layouts with comparable environmental exposure produce conflicting rankings when assessed by peak, integrated and recovery-phase physiological responses. It will test how these differences depend on physiological profiles, activity transitions and exposure history, and whether their magnitude and stability justify different placement priorities. The study will also examine the transferability of placement priorities across parks with different spatial configurations and use patterns.
 
 \section{Aim and research questions}
 The aim is to develop and evaluate a physiology-based method for assessing the temporal placement of tree shade along park activity trajectories and translating the findings into spatial heat-adaptation decisions.
@@ -37,30 +37,32 @@ The aim is to develop and evaluate a physiology-based method for assessing the t
 \end{enumerate}
 
 \section{Preliminary study}
-Using JOS-3 in \texttt{pythermalcomfort} v4.8.1 \cite{software}, I reproduced its published-code transient example based on Stolwijk and Hardy's historical experiments. Across 49 aligned timestamps per case, the warm-case RMSE was 0.228~$^{\circ}$C for the pelvis-core proxy of rectal temperature and 0.568~$^{\circ}$C for mean skin temperature; cool-case RMSEs were 0.196 and 0.906~$^{\circ}$C, respectively. This checks implementation against the upstream digitised data \cite{pilot}.
+Using JOS-3 in \texttt{pythermalcomfort} v4.8.1 \cite{software}, I reproduced the published-code transient example based on Stolwijk and Hardy's historical experiments. Across 49 aligned timestamps per case, RMSEs for the pelvis-core proxy of rectal temperature and mean skin temperature were 0.228 and 0.568~$^{\circ}$C in the warm case, and 0.196 and 0.906~$^{\circ}$C in the cool case. This benchmark provides a starting point for subsequent model evaluation \cite{pilot}.
 
-I then ran 24 controlled simulations crossing six synthetic sun--shade histories with ages 25 and 70 and two activity--posture settings. Each run included 30 minutes of seated preconditioning, 60 minutes of exposure and 20 minutes of recovery. Sun and shade differed only in mean radiant temperature (60 and 40~$^{\circ}$C). The two reversed histories each provided 30 minutes of shade and the same mean UTCI (40.11~$^{\circ}$C). Physiological state was preserved through transitions. The model used a 10-second integration step and minute-level outputs.
+I ran 24 controlled simulations crossing six synthetic sun--shade histories with ages 25 and 70 and two activity--posture settings (seated at PAR 1.2 and standing at PAR 2.0). Each run comprised 30 minutes of seated preconditioning, 60 minutes of exposure and 20 minutes of recovery. During exposure, sun and shade differed only in mean radiant temperature (60 and 40~$^{\circ}$C). Four sequences provided 30 minutes of shade and identical mean UTCI (40.11~$^{\circ}$C). A continuous physiological state was maintained through transitions, using a 10-second integration step and minute-level outputs. Head-core and pelvis-core elevations were calculated relative to their respective end-of-preconditioning temperatures.
 
-Table~\ref{tab:pilot} shows that later sun increased peak and endpoint head-core temperature rise, whereas earlier sun increased the integrated positive temperature elevation. The endpoint and integral contrasts retained their directions across 64 additional runs covering eight single-factor sensitivity settings. Figure~\ref{fig:pilot} illustrates the reversal for one reference profile. The head-core node is a local model output; comparison with pelvis-core and other physiological outcomes will establish whether these rankings depend on node selection. All inputs, scripts, results and the \href{https://github.com/Jiamin77/dynamic-urban-heat-strain/blob/main/figures/core_temperature.png}{full four-profile figure} are available in the \href{https://github.com/Jiamin77/dynamic-urban-heat-strain}{GitHub repository} \cite{pilot}.
+Table~\ref{tab:pilot} shows that later sun increased peak, endpoint and post-recovery elevation at both nodes in all four profiles, while earlier sun produced a larger positive temperature--time integral. Across 24 pairwise contrasts among the four balanced sequences, the nodes agreed in direction or tie for all endpoint, integral and recovery outcomes, but differed in four peak comparisons, each involving five-minute alternation.
+
+The sensitivity analysis comprised 64 additional simulations across eight single-factor variants. Across the 32 additional reversal pairs, integral and post-recovery contrasts retained their directions at both nodes. Peak and endpoint contrasts retained their directions in all 32 head-core pairs and 30 pelvis-core pairs; both exceptions occurred in the 70-year profiles under 30-minute exposure. These results identify exposure timing, outcome definition and node selection as factors in model-based shade evaluation. Figure~\ref{fig:pilot} illustrates the temporal response for one profile. Full dual-node trajectories, inputs, scripts and results are available in the \href{https://github.com/Jiamin77/dynamic-urban-heat-strain/tree/293b8778f1f465d5bbf093a6198df10048c3dc29}{GitHub repository} \cite{pilot}.
 
 \begin{table}[htbp]
 \centering\small
-\caption{Shade-first minus sun-first contrasts across four model profiles. Temperature elevation is relative to the end-of-preconditioning head-core temperature.}
+\caption{Shade-first minus sun-first contrasts across four model profiles, relative to each node's own end-of-preconditioning temperature.}
 \label{tab:pilot}
-\begin{tabularx}{\linewidth}{@{}Xl@{}}
+\begin{tabularx}{\linewidth}{@{}Xll@{}}
 \toprule
-Outcome & Range across profiles \\
+Outcome & Head-core & Pelvis-core \\
 \midrule
-Peak rise during exposure & $+0.026$ to $+0.170\,^{\circ}$C \\
-Rise at minute 60 & $+0.133$ to $+0.175\,^{\circ}$C \\
-Integrated positive elevation & $-4.13$ to $-1.56\,^{\circ}$C\,min \\
-Rise after 20 minutes of recovery & $+0.016$ to $+0.049\,^{\circ}$C \\
+Peak elevation during exposure ($^{\circ}$C) & $+0.026$ to $+0.170$ & $+0.042$ to $+0.088$ \\
+Elevation at minute 60 ($^{\circ}$C) & $+0.133$ to $+0.175$ & $+0.047$ to $+0.088$ \\
+Positive temperature--time integral ($^{\circ}$C\,min) & $-4.13$ to $-1.56$ & $-4.26$ to $-2.13$ \\
+Elevation after recovery ($^{\circ}$C) & $+0.016$ to $+0.049$ & $+0.038$ to $+0.065$ \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 % Figure uses actual values from results/simulation_results.csv at 10-min intervals.
-% Full-resolution results and the original four-panel plot are linked in the text.
+% Full-resolution dual-node results are linked in the text.
 %TC:ignore
 \begin{figure}[htbp]
 \centering
@@ -81,7 +83,7 @@ ymajorgrids,grid style={gray!18},axis on top]
 \node[font=\scriptsize,anchor=north east] at (axis cs:79,0.425) {Recovery};
 \end{axis}
 \end{tikzpicture}
-\caption{Predicted head-core responses for the 25-year, seated (PAR 1.2) profile, sampled every 10 minutes from the existing simulation output. Lines connect sampled values; the shaded band denotes common recovery. Source: \href{https://github.com/Jiamin77/dynamic-urban-heat-strain/blob/main/results/simulation_results.csv}{simulation\_results.csv} \cite{pilot}.}
+\caption{Predicted head-core responses for the 25-year, seated (PAR 1.2) profile, sampled at 10-minute intervals. The shaded band denotes common recovery. Source: \href{https://github.com/Jiamin77/dynamic-urban-heat-strain/blob/293b8778f1f465d5bbf093a6198df10048c3dc29/results/simulation_results.csv}{simulation\_results.csv} \cite{pilot}.}
 \label{fig:pilot}
 \end{figure}
 %TC:endignore
@@ -95,24 +97,24 @@ Structured observations will record walking routes, travel times, stops, dwell d
 \subsection{Transient physiological response and model assessment}
 JOS-3 will simulate age-related parameter profiles across walking and resting sequences. Matched experiments will vary shade order, duration and the timing of activity transitions while controlling the relevant environmental inputs, clothing and initial conditions. Age comparisons will include matched absolute metabolic heat production, using age-specific basal metabolic rates to set PAR. Activity intensity and posture will also be varied separately to distinguish their effects. Additional profiles will explore body size and other thermoregulatory parameters within evidence-supported ranges.
 
-Pelvis-core temperature will serve as the primary model-based core proxy, consistent with published comparisons against rectal measurements \cite{jos,forbes}. Head-core temperature will be retained to extend the preliminary analysis and assess node dependence. For each node, outcomes will include peak and endpoint temperature elevation, elevation after recovery and the integrated positive temperature elevation:
+Pelvis-core temperature will serve as the primary model-based core proxy, consistent with published comparisons against rectal measurements \cite{jos,forbes}. Head-core temperature will provide a complementary measure for evaluating node-dependent responses. For each node, outcomes will include peak elevation across minute-end exposure samples, endpoint elevation, elevation after recovery and integrated positive temperature elevation:
 \begin{equation*}
  I_{+}=\int_0^T \max\{T_c(t)-T_{c,0},0\}\,dt,
 \end{equation*}
-where $T_{c,0}$ is the end-of-preconditioning temperature and $T$ is exposure duration. The integral describes sustained elevation above baseline. Mean skin temperature and integrated evaporative and respiratory water loss will complement these outcomes. The controlled experiments will use standardised durations; park assessments will retain observed trajectory durations and compare matched visits.
+where $T_{c,0}$ is the node-specific end-of-preconditioning temperature and $T$ is exposure duration. The integral quantifies the magnitude and duration of elevation above baseline. Mean skin temperature and integrated evaporative and respiratory water loss will complement these outcomes. The controlled experiments will use standardised durations; park assessments will retain observed trajectory durations and compare matched visits.
 
 Model assessment will extend the preliminary benchmark using published transient experiments and older-adult heat-exposure datasets, including protocols reported by Forbes et al. \cite{forbes} and the outdoor walking studies \cite{urbanwalk,he}. Compatible measured outcomes will be matched to their corresponding model outputs. Bias, RMSE and trajectory-level agreement will be assessed separately for temperature levels and changes. Sensitivity analysis will vary clothing, physiological parameters, initial state, activity, numerical resolution and measured microclimate uncertainty. Paired intervention contrasts and their uncertainty will be assessed alongside absolute prediction error, establishing which differences remain consistent across plausible conditions.
 
 \subsection{Planting alternatives and metric-based rankings}
 Candidate planting positions will respect existing trees, paths, seating, access and usable space. Layouts will concentrate shade on walking segments, seating, transition points or combinations of these, at matched tree counts and mature crown assumptions. Each will be compared against the current layout under identical weather and representative activity trajectories.
 
-Three metric families will evaluate the same alternatives: (i) area- and time-averaged site UTCI; (ii) trajectory UTCI weighted by observed use and exposure duration; and (iii) transient physiological outcomes. The physiological analysis will rank each outcome separately and identify Pareto trade-offs between peak and integrated elevation across profiles. Kendall's rank agreement and the proportion of reversed layout pairs will quantify ranking differences, accompanied by paired effect sizes and uncertainty ranges. This will distinguish consistent placement advantages from small, model-sensitive differences. Weather, trajectory weights and physiological settings will be varied to assess ranking stability.
+Three metric families will evaluate the same alternatives: (i) area- and time-averaged site UTCI; (ii) trajectory UTCI weighted by observed use and exposure duration; and (iii) transient physiological outcomes. The physiological analysis will rank each outcome separately and identify Pareto trade-offs between peak and integrated elevation across profiles. Kendall's rank agreement and the proportion of reversed layout pairs will quantify ranking differences, accompanied by paired effect sizes and uncertainty ranges. These comparisons will quantify the magnitude and stability of placement advantages. Weather, trajectory weights and physiological settings will be varied to assess ranking stability.
 
 \subsection{Exposure-history-informed planting recommendations}
-The recommendation method will learn which candidate planting positions deserve priority for full-model evaluation, using development parks. Features will describe canopy placement, existing shade, path and seating use, continuous sun duration, timing of shade relative to activity transitions, and accumulated exposure before a candidate location. Site geometry and morphology will provide contextual features. Single-tree and combined-layout simulations will provide training targets: marginal changes in peak and integrated pelvis-core elevation relative to the same baseline. A surrogate will estimate these changes and prioritise candidates with favourable predicted trade-offs. A constrained search will assemble feasible layouts from prioritised positions, accounting for interactions between tree locations. Shortlisted layouts will undergo full microclimate--JOS-3 reassessment. The method transfers screening priorities rather than assuming that a planting layout optimal at one site is optimal elsewhere.
+The recommendation method will learn which candidate planting positions deserve priority for full-model evaluation, using development parks. Features will describe canopy placement, existing shade, path and seating use, continuous sun duration, timing of shade relative to activity transitions, and accumulated exposure before a candidate location. Site geometry and morphology will provide contextual features. Single-tree and combined-layout simulations will provide training targets: marginal changes in peak and integrated pelvis-core elevation relative to the same baseline. A surrogate will estimate these changes and prioritise candidates with favourable predicted trade-offs. A constrained search will assemble feasible layouts from prioritised positions, accounting for interactions between tree locations. Shortlisted layouts will undergo full microclimate--JOS-3 reassessment. The method transfers candidate-screening priorities while retaining site-specific layout evaluation.
 
 \subsection{Held-out park evaluation}
-Leave-one-park-out evaluation will train and tune the recommendation method using development parks only; the held-out park will provide geometry, baseline exposure and activity inputs for candidate screening. All methods will use the same candidate planting constraints, tree budget, weather, trajectories and physiological settings. Comparators will include site-wide UTCI optimisation, simple use-weighted shade prioritisation along trajectories, and direct site-specific physiological search. The latter will provide a reference under a specified computational budget rather than an assumed global optimum.
+Leave-one-park-out evaluation will train and tune the recommendation method using development parks only; the held-out park will provide geometry, baseline exposure and activity inputs for candidate screening. All methods will use the same candidate planting constraints, tree budget, weather, trajectories and physiological settings. Comparators will include site-wide UTCI optimisation, simple use-weighted shade prioritisation along trajectories, and direct site-specific physiological search. Direct search under a specified computational budget will serve as the site-specific performance reference.
 
 Evaluation will compare feasible layouts, peak and integrated elevation reductions, performance relative to direct search, and the number and runtime of full-model evaluations. Development and transfer costs will be reported separately, with equal-budget comparisons supplemented by performance--cost curves. Results will be reported by held-out park and across weather and activity scenarios to identify the conditions under which transfer improves screening efficiency or requires further site-specific search.
 
@@ -120,6 +122,7 @@ Evaluation will compare feasible layouts, peak and integrated elevation reductio
 The research will identify how shade timing interacts with activity and physiological characteristics to influence transient responses, including trade-offs between peak and sustained temperature elevation. It will establish when physiology-based assessment changes the evaluation of tree-planting layouts and when these differences are robust enough to guide design. The held-out experiments will clarify the conditions and computational benefits of transferring placement priorities between parks. A version-controlled workflow, documented inputs and model-assessment protocols will support reproducible urban heat-adaptation research and complement existing open-source heat-risk tools.
 
 \section{Work plan}
+\begingroup\small
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule
 Months & Activities and milestones \\
@@ -131,6 +134,7 @@ Months & Activities and milestones \\
 37--42 & Cross-site synthesis, release documented non-sensitive inputs and code, complete thesis. \\
 \bottomrule
 \end{tabularx}
+\endgroup
 
 \begin{thebibliography}{99}
 \bibitem{li} Li, H. et al. (2024). Cooling efficacy of trees across cities is determined by background climate, urban morphology, and tree trait. \emph{Communications Earth \& Environment}, 5, 754. \href{https://doi.org/10.1038/s43247-024-01908-4}{DOI}.
@@ -149,6 +153,6 @@ Months & Activities and milestones \\
 \bibitem{zhao} Zhao, H. et al. (2026). Summer shading strategies for urban sidewalks: Shade-layout control metrics oriented to pedestrian whole-trip thermal comfort. \emph{Sustainable Cities and Society}, 136, 107019. \href{https://doi.org/10.1016/j.scs.2025.107019}{DOI}.
 \bibitem{trees} Tan, Z. and Liu, Z. (2026). Surrogate-assisted multi-objective optimization of micro-scale urban tree configurations for heat-stress mitigation with ecological co-benefits. \emph{Sustainable Cities and Society}, 149, 107726. \href{https://doi.org/10.1016/j.scs.2026.107726}{DOI}.
 \bibitem{software} Tartarini, F. and Schiavon, S. (2020). pythermalcomfort: A Python package for thermal comfort research. \emph{SoftwareX}, 12, 100578. \href{https://doi.org/10.1016/j.softx.2020.100578}{DOI}.
-\bibitem{pilot} Qin, J. (2026). \emph{Dynamic Urban Heat Strain}. Research code and preliminary simulations. \href{https://github.com/Jiamin77/dynamic-urban-heat-strain}{GitHub repository}.
+\bibitem{pilot} Qin, J. (2026). \emph{Dynamic Urban Heat Strain}. Research code and preliminary simulations. \href{https://github.com/Jiamin77/dynamic-urban-heat-strain/tree/293b8778f1f465d5bbf093a6198df10048c3dc29}{GitHub repository}.
 \end{thebibliography}
 \end{document}
