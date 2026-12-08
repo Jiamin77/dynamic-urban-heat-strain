@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Reproduce the public pythermalcomfort 4.8.1 transient JOS-3 example.
 
 This is an independent implementation of the upstream protocol. Its error
