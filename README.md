@@ -9,6 +9,8 @@
 
 The proposal incorporates the preliminary dual-node analysis of transient physiological responses under different sun–shade exposure sequences.
 
+![Overview of the preliminary JOS-3 experiment and PhD research questions](figures/research_question.png)
+
 ## 1. Research objective
 
 Test whether changing the order of sun and shade changes modelled physiological heat strain, even when total time in sun and shade and mean environmental UTCI are identical. Compare the results across two age settings (25 and 70 years) and two activity–posture settings. All environmental inputs are synthetic.
