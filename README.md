@@ -1,5 +1,9 @@
 # Dynamic Urban Heat Strain
 
+![Head-core and pelvis-core responses for the two reversed sequences across four reference profiles](figures/core_node_comparison.png)
+
+**Proposal preview:** [PDF](proposal/FT_JIAMIN_RP.pdf) · [LaTeX source](proposal/FT_JIAMIN_RP.tex). The preview describes the original head-core analysis. The updated dual-node results are reported below.
+
 ## 1. Research objective
 
 Test whether changing the order of sun and shade changes modelled physiological heat strain, even when total time in sun and shade and mean environmental UTCI are identical. Compare the results across two age settings (25 and 70 years) and two activity–posture settings. All environmental inputs are synthetic.
@@ -29,24 +33,24 @@ The common protocol is 30 minutes of seated preconditioning, 60 minutes of expos
 
 ### Check sensitivity
 
-The exact reversal was rerun for all four profiles under eight single-factor variants (64 additional runs). These vary preconditioning air and radiant temperature (24/28 °C), the sun/shade MRT pairs (55/45 or 65/35 °C), total exposure (30/90 minutes), or integration step (5/60 s, relative to the 10 s baseline).
+The sensitivity table contains 72 summaries: eight reused reference cases and 64 additional simulations (two sequences × four profiles × eight single-factor variants). These vary preconditioning air and radiant temperature (24/28 °C), the sun/shade MRT pairs (55/45 or 65/35 °C), total exposure (30/90 minutes), or integration step (5/60 s, relative to the 10 s baseline).
 
 ## 3. Results and interpretation
 
 All four balanced sequences had **50 °C mean radiant temperature** and **40.11 °C mean environmental UTCI**. The table isolates the direct reversal: **shade first (sun last) minus sun first**, across the four age/activity profiles.
 
-| Outcome | Difference when sun comes last |
-|---|---:|
-| Peak head-core node temperature rise during exposure | +0.026 to +0.170 °C |
-| Head-core node temperature rise at minute 60 | +0.133 to +0.175 °C |
-| Positive head-core temperature–time integral during exposure | −4.13 to −1.56 °C·min |
-| Head-core node temperature rise after 20 minutes of recovery | +0.016 to +0.049 °C |
+| Outcome | Head-core difference | Pelvis-core difference | Same direction or tie across all 24 matched contrasts |
+|---|---:|---:|---:|
+| Peak elevation during exposure | +0.026 to +0.170 °C | +0.042 to +0.088 °C | 20/24 |
+| End-of-exposure elevation | +0.133 to +0.175 °C | +0.047 to +0.088 °C | 24/24 |
+| Positive exposure temperature–time integral | −4.13 to −1.56 °C·min | −4.26 to −2.13 °C·min | 24/24 |
+| Elevation after 20 minutes of recovery | +0.016 to +0.049 °C | +0.038 to +0.065 °C | 24/24 |
 
-![Head-core temperature trajectories in all four modelled profiles](figures/core_temperature.png)
+The ranges are shade-first minus sun-first. With later sun, both nodes reached a higher exposure peak and ended exposure and recovery warmer in all four profiles. Earlier sun produced a larger positive exposure integral at both nodes. Across the four balanced histories, the peak ordering depended on the node in four of the 24 pairwise contrasts. The two nodes agreed on the direction or tie for all comparisons of endpoint elevation, positive integral and end-of-recovery elevation.
 
-**The metric changes the ranking.** Later sun produced a higher peak, but earlier sun produced a larger area above baseline across the hour. Across all eight sensitivity variants, the direct reversal retained the same directions for the **end-of-exposure temperature rise** and the **positive temperature–time integral**. This check applies to the two reversed sequences, not the two alternation patterns.
+Across the 32 additional reversal pairs, the positive integral favoured later sun and end-of-recovery elevation favoured earlier sun at both nodes in every pair. Later sun produced higher peaks and exposure endpoints at the head node in all 32 pairs and at the pelvis node in 30. Both pelvis exceptions occurred for the 70-year profiles under 30-minute exposure. The four reference peak-order disagreements among the balanced histories all involved the 5-minute alternation.
 
-The head-core temperature is a local output node, not measured rectal temperature or a whole-body core estimate. Modelled water loss includes skin evaporation and respiratory loss, not all sweat. These results do not establish which route is safer or quantify a population age effect.
+Each node is centred on its own end-of-preconditioning temperature. The exposure peak is the maximum across minute-end exposure samples. Positive integrals use trapezoids on nonnegative minute-sampled elevations, starting with baseline. Head and pelvis are local JOS-3 nodes. The benchmark uses the pelvis node as a proxy when comparing with measured rectal temperature. The park scenarios are synthetic and provide modelled contrasts for the specified profiles. Independent physiological validation would require measured responses under relevant exposures.
 
 ## 4. Reproduce the study and inspect the files
 
@@ -57,13 +61,15 @@ uv sync --locked
 uv run --locked python src/benchmark_jos3.py
 uv run --locked python -m src.run_simulation
 uv run --locked python src/plot_results.py
-uv run --locked python -m unittest discover -s tests -v
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked python -m pytest
 ```
 
 | Artifact | Use |
 |---|---|
 | [Minute-by-minute results](results/simulation_results.csv) | Minute 0 is the end of preconditioning; minutes 1–60 are exposure and 61–80 are recovery. |
-| [Run summaries](results/summary.csv) | Compare peak and end-of-exposure head-core rise, timing, mean skin temperature, evaporative/respiratory water loss and recovery. |
+| [Run summaries](results/summary.csv) | Compare peak and end-of-exposure head- and pelvis-core elevations, timing, mean skin temperature, evaporative/respiratory water loss and recovery. |
 | [Paired contrasts](results/paired_comparisons.csv) | The exact reversal estimates the order effect with identical exposure duration. Other contrasts compare alternation patterns or controls. |
 | [Sensitivity runs](results/sensitivity.csv) | Vary one setting at a time for the exact reversal; this is not uncertainty quantification. |
 | [Exposure schedules](figures/exposure_sequences.png), [trajectories](figures/core_temperature.png), [profile contrasts](figures/age_activity_effects.png), [UTCI comparison](figures/utci_comparison.png) | Four figures generated directly from the checked-in results. |
